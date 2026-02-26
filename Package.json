@@ -1,0 +1,14 @@
+{
+  "name": "cv-internacional",
+  "version": "1.0.0",
+  "description": "CV Analyzer for International Architecture Positions",
+  "main": "api/analyze-cv.js",
+  "scripts": {
+    "dev": "vercel dev",
+    "build": "echo 'No build needed'"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.20.10"
+  },
+  "devDependencies": {}
+}
