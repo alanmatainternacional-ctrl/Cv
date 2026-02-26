@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV Audit — Arquitecto Internacional</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #1A1A1A;
+      color: #F2EFE8;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    header {
+      margin-bottom: 40px;
+      border-bottom: 1px solid rgba(242, 239, 232, 0.08);
+      padding-bottom: 20px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: rgba(242, 239, 232, 0.6);
+      font-weight: 400;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .section {
+      background: rgba(242, 239, 232, 0.02);
+      border: 1px solid rgba(242, 239, 232, 0.08);
+      padding: 30px;
+      border-radius: 0;
+    }
+
+    .section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      font-weight: 400;
+    }
+
+    .upload-zone {
+      border: 2px dashed rgba(181, 69, 27, 0.3);
+      padding: 40px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border-radius: 0;
+    }
+
+    .upload-zone:hover {
+      border-color: rgba(181, 69, 27, 0.6);
+      background: rgba(181, 69, 27, 0.05);
+    }
+
+    .upload-zone.active {
+      border-color: #B5451B;
+      background: rgba(181, 69, 27, 0.1);
+    }
+
+    .upload-zone input {
+      display: none;
+    }
+
+    .upload-icon {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .upload-text {
+      font-size: 0.9rem;
+      color: rgba(242, 239, 232, 0.7);
+    }
+
+    .file-name {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #B5451B;
+    }
+
+    .region-select {
+      margin-top: 20px;
+    }
+
+    .region-select label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      color: rgba(242, 239, 232, 0.8);
+    }
+
+    select {
+      width: 100%;
+      padding: 10px;
+      background: #1A1A1A;
+      border: 1px solid rgba(242, 239, 232, 0.1);
+      color: #F2EFE8;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+    }
+
+    select:focus {
+      outline: none;
+      border-color: #B5451B;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      background: #B5451B;
+      color: #F2EFE8;
+      border: none;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      margin-top: 20px;
+      width: 100%;
+    }
+
+    .btn:hover {
+      background: #8a3415;
+    }
+
+    .btn:disabled {
+      background: rgba(242, 239, 232, 0.1);
+      cursor: not-allowed;
+    }
+
+    .loading {
+      display: none;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .spinner {
+      border: 2px solid rgba(242, 239, 232, 0.1);
+      border-top: 2px solid #B5451B;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 10px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .results-container {
+      display: none;
+    }
+
+    .score-card {
+      background: linear-gradient(135deg, rgba(181, 69, 27, 0.2), rgba(242, 239, 232, 0.05));
+      border: 1px solid rgba(181, 69, 27, 0.3);
+      padding: 30px;
+      margin-bottom: 30px;
+      border-radius: 0;
+      text-align: center;
+    }
+
+    .score-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      color: #B5451B;
+      margin-bottom: 10px;
+    }
+
+    .score-label {
+      font-size: 0.9rem;
+      color: rgba(242, 239, 232, 0.6);
+    }
+
+    .feedback-item {
+      background: rgba(242, 239, 232, 0.02);
+      border-left: 3px solid #B5451B;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 0;
+    }
+
+    .feedback-section {
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-icon {
+      font-size: 1.2rem;
+    }
+
+    .feedback-issue {
+      font-size: 0.9rem;
+      color: rgba(242, 239, 232, 0.7);
+      margin-bottom: 8px;
+    }
+
+    .feedback-fix {
+      font-size: 0.85rem;
+      padding: 8px;
+      background: rgba(181, 69, 27, 0.1);
+      border-left: 2px solid #B5451B;
+      padding-left: 12px;
+      color: rgba(242, 239, 232, 0.8);
+    }
+
+    .job-card {
+      background: rgba(242, 239, 232, 0.02);
+      border: 1px solid rgba(242, 239, 232, 0.08);
+      padding: 20px;
+      margin-bottom: 15px;
+      border-radius: 0;
+    }
+
+    .job-title {
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .job-company {
+      font-size: 0.9rem;
+      color: #B5451B;
+      margin-bottom: 10px;
+    }
+
+    .job-why {
+      font-size: 0.85rem;
+      color: rgba(242, 239, 232, 0.7);
+      line-height: 1.5;
+    }
+
+    .cta-section {
+      background: linear-gradient(135deg, rgba(181, 69, 27, 0.2), rgba(242, 239, 232, 0.05));
+      border: 1px solid rgba(181, 69, 27, 0.3);
+      padding: 30px;
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    .cta-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+    }
+
+    .cta-text {
+      font-size: 0.95rem;
+      color: rgba(242, 239, 232, 0.8);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .discount-code {
+      background: #B5451B;
+      color: #F2EFE8;
+      padding: 12px 20px;
+      display: inline-block;
+      font-family: monospace;
+      font-weight: 700;
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+    }
+
+    .cta-link {
+      display: inline-block;
+      padding: 12px 30px;
+      background: #B5451B;
+      color: #F2EFE8;
+      text-decoration: none;
+      font-weight: 700;
+      transition: all 0.3s ease;
+    }
+
+    .cta-link:hover {
+      background: #8a3415;
+    }
+
+    .strengths, .weaknesses, .next-steps {
+      margin: 20px 0;
+    }
+
+    .strengths h3, .weaknesses h3, .next-steps h3 {
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      color: rgba(242, 239, 232, 0.8);
+    }
+
+    .list-item {
+      font-size: 0.9rem;
+      color: rgba(242, 239, 232, 0.7);
+      margin-bottom: 8px;
+      padding-left: 15px;
+      position: relative;
+    }
+
+    .list-item:before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #B5451B;
+    }
+
+    .error {
+      background: rgba(220, 38, 38, 0.1);
+      border: 1px solid rgba(220, 38, 38, 0.3);
+      padding: 15px;
+      color: #fca5a5;
+      margin-bottom: 20px;
+      border-radius: 0;
+    }
+
+    @media (max-width: 900px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>CV Audit</h1>
+      <p class="subtitle">Arquitecto Internacional — Análisis de CV para oportunidades internacionales</p>
+    </header>
+
+    <div class="main-grid">
+      <!-- LEFT: Upload & Selector -->
+      <div class="section">
+        <h2>Tu CV</h2>
+
+        <div class="upload-zone" id="uploadZone">
+          <div class="upload-icon">📄</div>
+          <div class="upload-text">Arrastra tu CV (PDF) aquí o haz click</div>
+          <input type="file" id="pdfInput" accept=".pdf" />
+          <div class="file-name" id="fileName"></div>
+        </div>
+
+        <div class="region-select">
+          <label for="regionSelect">¿Dónde quieres trabajar?</label>
+          <select id="regionSelect">
+            <option value="">Selecciona región</option>
+            <option value="Norteamérica (EE.UU., Canadá)">Norteamérica (EE.UU., Canadá)</option>
+            <option value="Europa (UK, Alemania, España, Holanda)">Europa (UK, Alemania, España, Holanda)</option>
+            <option value="Asia (Singapur, Hong Kong, Japón)">Asia (Singapur, Hong Kong, Japón)</option>
+            <option value="Oceanía (Australia, Nueva Zelanda)">Oceanía (Australia, Nueva Zelanda)</option>
+          </select>
+        </div>
+
+        <button class="btn" id="analyzeBtn" disabled>Analizar CV</button>
+
+        <div class="loading" id="loading">
+          <div class="spinner"></div>
+          <p>Analizando tu CV...</p>
+        </div>
+
+        <div id="errorContainer"></div>
+      </div>
+
+      <!-- RIGHT: Results -->
+      <div class="section results-container" id="resultsContainer">
+        <h2>Resultado</h2>
+
+        <div class="score-card">
+          <div class="score-number" id="scoreNumber">—</div>
+          <div class="score-label">Puntuación CV</div>
+        </div>
+
+        <div>
+          <h3 style="margin-bottom: 15px; font-size: 1rem;">Perfil Detectado</h3>
+          <div style="font-size: 0.9rem; color: rgba(242, 239, 232, 0.7);">
+            <p><strong>Años exp:</strong> <span id="expYears">—</span></p>
+            <p><strong>Nivel:</strong> <span id="seniority">—</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEEDBACK SECTION -->
+    <div class="section" id="feedbackSection" style="display: none;">
+      <h2>Feedback Detallado</h2>
+      <div id="feedbackList"></div>
+    </div>
+
+    <!-- STRENGTHS & WEAKNESSES -->
+    <div class="main-grid" id="strengthsSection" style="display: none;">
+      <div class="section">
+        <h2>Fortalezas</h2>
+        <div id="strengthsList"></div>
+      </div>
+      <div class="section">
+        <h2>Áreas a Mejorar</h2>
+        <div id="weaknessesList"></div>
+      </div>
+    </div>
+
+    <!-- JOBS SECTION -->
+    <div class="section" id="jobsSection" style="display: none;">
+      <h2>Oportunidades Recomendadas</h2>
+      <p style="font-size: 0.9rem; color: rgba(242, 239, 232, 0.6); margin-bottom: 20px;">Basado en tu perfil y experiencia</p>
+      <div id="jobsList"></div>
+    </div>
+
+    <!-- NEXT STEPS -->
+    <div class="section" id="nextStepsSection" style="display: none;">
+      <h2>Próximos Pasos</h2>
+      <div id="nextStepsList"></div>
+    </div>
+
+    <!-- CTA SECTION -->
+    <div class="cta-section" id="ctaSection" style="display: none;">
+      <div class="cta-title">¿Listo para mejorar tu CV?</div>
+      <p class="cta-text">
+        Tu CV es tu tarjeta de presentación. Con <strong>Tu Pasaporte Arquitectónico</strong>, 
+        tienes la estructura completa: cómo presentar tus proyectos, escribir un portafolio que impacte, 
+        enviar correos fríos sin sonar desesperado, y las estrategias que me consiguieron entrevistas 
+        internacionales desde México.
+      </p>
+      <div class="discount-code">J36YPR4AQWXS</div>
+      <p class="cta-text" style="font-size: 0.9rem; margin-bottom: 20px;">
+        50% de descuento en Tu Pasaporte Arquitectónico
+      </p>
+      <a href="https://alanmata.com" class="cta-link">Ir a alanmata.com</a>
+    </div>
+  </div>
+
+  <script>
+    let pdfBase64 = null;
+    const uploadZone = document.getElementById('uploadZone');
+    const pdfInput = document.getElementById('pdfInput');
+    const fileName = document.getElementById('fileName');
+    const analyzeBtn = document.getElementById('analyzeBtn');
+    const loading = document.getElementById('loading');
+    const errorContainer = document.getElementById('errorContainer');
+    const resultsContainer = document.getElementById('resultsContainer');
+    const regionSelect = document.getElementById('regionSelect');
+
+    // Upload handlers
+    uploadZone.addEventListener('click', () => pdfInput.click());
+
+    uploadZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      uploadZone.classList.add('active');
+    });
+
+    uploadZone.addEventListener('dragleave', () => {
+      uploadZone.classList.remove('active');
+    });
+
+    uploadZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      uploadZone.classList.remove('active');
+      const files = e.dataTransfer.files;
+      if (files.length > 0) {
+        handlePdfUpload(files[0]);
+      }
+    });
+
+    pdfInput.addEventListener('change', (e) => {
+      if (e.target.files.length > 0) {
+        handlePdfUpload(e.target.files[0]);
+      }
+    });
+
+    function handlePdfUpload(file) {
+      if (file.type !== 'application/pdf') {
+        showError('Por favor sube un archivo PDF válido');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        pdfBase64 = e.target.result.split(',')[1];
+        fileName.textContent = `✓ ${file.name}`;
+        analyzeBtn.disabled = false;
+        errorContainer.innerHTML = '';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    analyzeBtn.addEventListener('click', async () => {
+      if (!pdfBase64 || !regionSelect.value) {
+        showError('Por favor sube un PDF y selecciona una región');
+        return;
+      }
+
+      loading.style.display = 'block';
+      resultsContainer.style.display = 'none';
+      errorContainer.innerHTML = '';
+
+      try {
+        const response = await fetch('/api/analyze-cv', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            pdfBase64: pdfBase64,
+            region: regionSelect.value
+          })
+        });
+
+        if (!response.ok) {
+          const error = await response.json();
+          throw new Error(error.error || 'Error en análisis');
+        }
+
+        const data = await response.json();
+        displayResults(data);
+      } catch (err) {
+        showError(`Error: ${err.message}`);
+      } finally {
+        loading.style.display = 'none';
+      }
+    });
+
+    function displayResults(data) {
+      // Score
+      document.getElementById('scoreNumber').textContent = data.score || '—';
+      document.getElementById('expYears').textContent = data.experience_years || '—';
+      document.getElementById('seniority').textContent = data.seniority || '—';
+
+      // Feedback
+      const feedbackList = document.getElementById('feedbackList');
+      feedbackList.innerHTML = '';
+      if (data.feedback && Array.isArray(data.feedback)) {
+        data.feedback.forEach(item => {
+          const feedbackItem = document.createElement('div');
+          feedbackItem.className = 'feedback-item';
+          feedbackItem.innerHTML = `
+            <div class="feedback-section">
+              <span class="status-icon">${item.status === '✓' ? '✓' : '✗'}</span>
+              <span>${item.section}</span>
+            </div>
+            ${item.issue ? `<div class="feedback-issue"><strong>Problema:</strong> ${item.issue}</div>` : ''}
+            ${item.fix ? `<div class="feedback-fix"><strong>Cómo arreglarlo:</strong> ${item.fix}</div>` : ''}
+          `;
+          feedbackList.appendChild(feedbackItem);
+        });
+      }
+
+      // Strengths
+      const strengthsList = document.getElementById('strengthsList');
+      strengthsList.innerHTML = '';
+      if (data.strengths && Array.isArray(data.strengths)) {
+        data.strengths.forEach(strength => {
+          const item = document.createElement('div');
+          item.className = 'list-item';
+          item.textContent = strength;
+          strengthsList.appendChild(item);
+        });
+      }
+
+      // Weaknesses
+      const weaknessesList = document.getElementById('weaknessesList');
+      weaknessesList.innerHTML = '';
+      if (data.weaknesses && Array.isArray(data.weaknesses)) {
+        data.weaknesses.forEach(weakness => {
+          const item = document.createElement('div');
+          item.className = 'list-item';
+          item.textContent = weakness;
+          weaknessesList.appendChild(item);
+        });
+      }
+
+      // Jobs
+      const jobsList = document.getElementById('jobsList');
+      jobsList.innerHTML = '';
+      if (data.job_recommendations && Array.isArray(data.job_recommendations)) {
+        data.job_recommendations.forEach(job => {
+          const jobCard = document.createElement('div');
+          jobCard.className = 'job-card';
+          jobCard.innerHTML = `
+            <div class="job-title">${job.role}</div>
+            <div class="job-company">${job.company}</div>
+            <div class="job-why">${job.why}</div>
+          `;
+          jobsList.appendChild(jobCard);
+        });
+      }
+
+      // Next Steps
+      const nextStepsList = document.getElementById('nextStepsList');
+      nextStepsList.innerHTML = '';
+      if (data.next_steps && Array.isArray(data.next_steps)) {
+        data.next_steps.forEach(step => {
+          const item = document.createElement('div');
+          item.className = 'list-item';
+          item.textContent = step;
+          nextStepsList.appendChild(item);
+        });
+      }
+
+      // Show all sections
+      resultsContainer.style.display = 'block';
+      document.getElementById('feedbackSection').style.display = 'block';
+      document.getElementById('strengthsSection').style.display = 'grid';
+      document.getElementById('jobsSection').style.display = 'block';
+      document.getElementById('nextStepsSection').style.display = 'block';
+      document.getElementById('ctaSection').style.display = 'block';
+
+      // Scroll to results
+      resultsContainer.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function showError(message) {
+      errorContainer.innerHTML = `<div class="error">${message}</div>`;
+    }
+  </script>
+</body>
+</html>
